@@ -2,7 +2,13 @@
  "_readme": "One record per trading day, oldest first. tools/build.py renders these into index.html. tools/post_day.py appends a day from the broker fills. inbox holds a clock-in time or journal entry given ahead of the nightly post, keyed by date.",
  "limit_pct": 25,
  "clock_due": "8:00 AM",
- "pending": [],
+ "pending": [
+  {
+   "date": "2026-11-30",
+   "note": "Posts itself at 8:12 PM ET",
+   "late": true
+  }
+ ],
  "inbox": {
   "2026-11-27": {
    "off": true,
