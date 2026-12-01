@@ -2,12 +2,7 @@
  "_readme": "One record per trading day, oldest first. tools/build.py renders these into index.html. tools/post_day.py appends a day from the broker fills. inbox holds a clock-in time or journal entry given ahead of the nightly post, keyed by date.",
  "limit_pct": 25,
  "clock_due": "8:00 AM",
- "pending": [
-  {
-   "date": "2026-11-30",
-   "note": "Posts itself at 8:12 PM ET"
-  }
- ],
+ "pending": [],
  "inbox": {
   "2026-11-27": {
    "off": true,
@@ -257,6 +252,64 @@
      [
       "Journal",
       "&ldquo;Wasn't planning on trading today. Saw TSLA up 18%, or so I thought, and it reeled me in. It was 18 bucks, not 18 percent. Took a planned AMD trade with a written thesis and it didn't work out. Then threw 60 bucks at DCX as an honest fuck around trade. The setup was shit and I only did it for fun to see if it would pop on more volume. It didn't. Stop right below VWAP, stopped out for a 10 dollar loss. Two small trades, down about 26 bucks total.&rdquo;"
+     ]
+    ]
+   },
+   "auto": true
+  },
+  {
+   "date": "2026-11-30",
+   "n": 5,
+   "net": -306.5231,
+   "round_trips": 65,
+   "wins": 15,
+   "fills": 181,
+   "commissions": 24.93,
+   "largest_pct": 122,
+   "clock_in": "7:50 AM <span class=\"tag ok\">On time</span>",
+   "finding": "Oversized at 122%, 15 for 65, re-entry after a loss, added to a loser",
+   "home_note": "65 round trips, 15 winners. Worst hour was 2&ndash;3 PM",
+   "tape": [
+    [
+     "ROUND TRIPS",
+     "65"
+    ],
+    [
+     "WIN RATE",
+     "23%"
+    ],
+    [
+     "LARGEST SIZE",
+     "122% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$24.93"
+    ],
+    [
+     "WORST HOURS",
+     "2&ndash;3 PM &minus;$100"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "3 of 65"
+    ]
+   ],
+   "wo": {
+    "id": "WO-005",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>15 of 65 round trips made money. Worst one: AEHL, &minus;$56.04, 10:10 AM to 10:21 AM</li><li>Oversized: GOOG hit 122% of the account, and 23 of 65 round trips went over the 25% limit</li><li>3 of 65 round trips closed by a stop order</li><li>Re-entry: back in the same symbol within two minutes of taking a loss, 20 times</li><li>Added to a losing position on 4 round trips</li><li>Worst hour: 2&ndash;3 PM, &minus;$100.06</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "<span class=\"tag late\">N/A</span>"
      ]
     ]
    },
