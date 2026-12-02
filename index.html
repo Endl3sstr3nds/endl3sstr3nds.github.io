@@ -155,6 +155,11 @@ section.block .wrap { padding-block: 80px; }
 .acard .row span:last-child { color: var(--fg-2); }
 .acard h3 { font-size: 32px; }
 .acard p { color: var(--fg-2); font-size: 15px; }
+a.acard { text-decoration: none; color: inherit; }
+a.acard:hover { border-color: #5a2a12; }
+a.acard .row span:last-child { color: var(--fg); }
+.acard .athumb { aspect-ratio: 16 / 9; max-width: 100%; border-radius: 4px; overflow: hidden; background: linear-gradient(160deg, #1a120d, #07090c); }
+.acard .athumb img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
 /* mission */
 .mission { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: start; }
@@ -445,7 +450,7 @@ footer .wrap { padding-block: 30px; display: flex; flex-wrap: wrap; gap: 14px; j
       <div class="agrid">
         <article class="acard"><div class="row"><span class="kicker">Discipline</span><span>Coming soon</span></div><h3>No one is going to fire you</h3><p>On a job site you're there by 6:45 or you're done. At home, nobody makes you do anything, and that's the hardest part.</p></article>
         <article class="acard"><div class="row"><span class="kicker">Knowledge</span><span>Coming soon</span></div><h3>Your night before is your trade tomorrow</h3><p>Sleep, homework and a plan written the night before decide the next session more than any indicator.</p></article>
-        <article class="acard"><div class="row"><span class="kicker">The real cost</span><span>Coming soon</span></div><h3>What trading takes besides money</h3><p>The financial, mental and physical toll nobody shows in a P&amp;L screenshot.</p></article>
+        <a class="acard" href="https://www.youtube.com/watch?v=upezE1lNXj8"><div class="row"><span class="kicker">The real cost</span><span>Watch &rarr;</span></div><div class="athumb"><img src="https://i.ytimg.com/vi/upezE1lNXj8/hqdefault.jpg" loading="lazy" alt="Video: 12.1.26, another down day"></div><h3>What trading takes besides money</h3><p>The financial, mental and physical toll nobody shows in a P&amp;L screenshot.</p></a>
       </div>
     </div>
   </section>
