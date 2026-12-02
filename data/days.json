@@ -5,8 +5,7 @@
  "pending": [
   {
    "date": "2026-12-02",
-   "note": "Posts itself at 8:12 PM ET",
-   "late": true
+   "note": "Posts itself at 8:12 PM ET"
   }
  ],
  "inbox": {
@@ -19,6 +18,9 @@
   },
   "2026-12-01": {
    "clock_in": "7:46 AM"
+  },
+  "2026-12-02": {
+   "clock_in": "9:32 AM"
   }
  },
  "days": [
