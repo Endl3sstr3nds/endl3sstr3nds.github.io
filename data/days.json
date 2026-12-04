@@ -2,12 +2,7 @@
  "_readme": "One record per trading day, oldest first. tools/build.py renders these into index.html. tools/post_day.py appends a day from the broker fills. inbox holds a clock-in time or journal entry given ahead of the nightly post, keyed by date.",
  "limit_pct": 25,
  "clock_due": "8:00 AM",
- "pending": [
-  {
-   "date": "2026-12-03",
-   "note": "Posts itself at 8:12 PM ET"
-  }
- ],
+ "pending": [],
  "inbox": {
   "2026-11-27": {
    "off": true,
@@ -436,6 +431,68 @@
      [
       "Root cause (def night shift)",
       "<ul><li>1 of 5 round trips made money. Worst one: MRVL, &minus;$29.39, 9:56 AM to 9:58 AM</li><li>Oversized: WMT hit 210% of the account, and 5 of 5 round trips went over the 25% limit</li><li>No round trip was closed by a stop order</li><li>Added to a losing position on 1 round trip</li><li>Worst hour: 9&ndash;10 AM, &minus;$29.39</li><li>1 carried position closed or trimmed: +$6.32</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "<span class=\"tag late\">N/A</span>"
+     ]
+    ]
+   },
+   "auto": true
+  },
+  {
+   "date": "2026-12-03",
+   "n": 8,
+   "net": -55.6318,
+   "round_trips": 12,
+   "wins": 2,
+   "fills": 29,
+   "commissions": 0.31,
+   "largest_pct": 69,
+   "clock_in": "7:35 AM <span class=\"tag ok\">On time</span>",
+   "finding": "Oversized at 69%, 2 for 12, re-entry after a loss",
+   "home_note": "12 round trips, 2 winners. Worst hour was 4&ndash;5 PM",
+   "tape": [
+    [
+     "CARRIED POSITIONS",
+     "1 closed or trimmed, 1 green <span class=\"pos\">+$1.17</span>"
+    ],
+    [
+     "ROUND TRIPS",
+     "12"
+    ],
+    [
+     "WIN RATE",
+     "17%"
+    ],
+    [
+     "LARGEST SIZE",
+     "69% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$0.31"
+    ],
+    [
+     "WORST HOURS",
+     "4&ndash;5 PM &minus;$36"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "1 of 12"
+    ]
+   ],
+   "wo": {
+    "id": "WO-008",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>2 of 12 round trips made money. Worst one: MRNA, &minus;$24.37, 9:50 AM to 10:11 AM</li><li>Oversized: ULTA hit 69% of the account, and 7 of 12 round trips went over the 25% limit</li><li>1 of 12 round trips closed by a stop order</li><li>Re-entry: back in the same symbol within two minutes of taking a loss, 1 time</li><li>Worst hour: 4&ndash;5 PM, &minus;$36.07</li><li>1 carried position closed or trimmed: +$1.17</li></ul>"
      ],
      [
       "Corrective action",
