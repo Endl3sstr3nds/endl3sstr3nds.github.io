@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trade Sheet · Endl3ss Tr3nds</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0d10;--panel:#12161b;--field:#0e1216;--line:#232a33;--line2:#2e3743;
+  --fg:#e3e7ec;--muted:#8a94a1;--accent:#5aa9ff;--orange:#f28c28;--up:#26b67a;--down:#e5484d;--amber:#f2b134;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 110px;display:flex;flex-direction:column;gap:16px}
+header h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,7vw,44px);text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1}
+.rule{margin:8px 0 0;font-weight:600;color:var(--orange)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font:500 13px var(--f-mono)}
+.links a{color:var(--accent);text-decoration:none}
+.links a:hover{text-decoration:underline}
+#trades{display:flex;flex-direction:column;gap:12px}
+.trade{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.thd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thd b{font-family:var(--f-display);font-size:24px;letter-spacing:.03em;margin-right:4px}
+.chip{font:500 12px var(--f-mono);padding:3px 8px;border-radius:4px;border:1px solid var(--line2);color:var(--muted)}
+.chip.win{color:var(--up);border-color:var(--up)}.chip.loss{color:var(--down);border-color:var(--down)}
+.rm{margin-left:auto;background:none;border:0;color:var(--muted);font:500 13px var(--f-mono);cursor:pointer;padding:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:0}
+textarea{resize:vertical;min-height:72px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--field);border:1px solid var(--line2);border-radius:6px;padding:9px 10px;width:100%;min-width:0}
+input[type=number],input[type=date]{font-family:var(--f-mono)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input.missing{border-color:var(--down);background:rgba(229,72,77,.10)}
+.wide{grid-column:1/-1}
+.btn{font:600 15px var(--f-body);padding:11px 16px;border-radius:6px;border:1px solid var(--line2);background:transparent;color:var(--fg);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#071019}
+.totals{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.totals div{display:flex;flex-direction:column;gap:2px}
+.totals span{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.totals b{font:600 22px var(--f-mono);font-variant-numeric:tabular-nums}
+.c-up{color:var(--up)}.c-dn{color:var(--down)}
+.empty{color:var(--muted);margin:0}
+.note{color:var(--muted);font-size:13px;margin:0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(11,13,16,.96);border-top:1px solid var(--line);padding:12px 16px}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar .msg{flex:1;min-width:140px;font:13px var(--f-mono);color:var(--muted)}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--field:#fff;--fg:#000;--muted:#444;--line:#bbb;--line2:#999}
+  .bar,.rm,#add{display:none}.wrap{padding-bottom:0}.trade{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Trade sheet</h1>
+    <p class="rule">Fill in Entry, Stop and Target BEFORE you click buy. No stop = no trade.</p>
+    <div class="links">
+      <a href="https://www.youtube.com/@Endl3sstr3nds" target="_blank" rel="noopener">▶ YouTube @Endl3sstr3nds</a>
+      <a href="https://endl3sstr3nds.com" target="_blank" rel="noopener">endl3sstr3nds.com</a>
+    </div>
+  </header>
+
+  <div id="trades"></div>
+  <p id="empty" class="empty">No trades yet. A day with no trades is a fine day.</p>
+  <div><button class="btn" id="add" type="button">+ Add trade</button></div>
+
+  <div class="totals">
+    <div><span>Net P&amp;L</span><b id="tNet">$0.00</b></div>
+    <div><span>Planned</span><b id="tPlan">$0.00</b></div>
+    <div><span>Unplanned</span><b id="tUn">$0.00</b></div>
+    <div><span>Win rate</span><b id="tWin">–</b></div>
+  </div>
+  <p class="note">If Unplanned is red and Planned is green, you have your answer.<br>Your trades save in this browser only. Use Download CSV to keep a copy.</p>
+</div>
+
+<div class="bar"><div class="in">
+  <span class="msg" id="msg">Saved on this device.</span>
+  <button class="btn" id="csv" type="button">Download CSV</button>
+  <button class="btn" id="print" type="button">Print</button>
+  <button class="btn" id="clear" type="button">Clear</button>
+</div></div>
+
+<script>
+const KEY="endl3ss-trade-sheet";
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+let trades=load();
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(trades));$("msg").textContent="Saved on this device."}catch(e){$("msg").textContent="Can't save in this browser. Download CSV before you leave."}}
+function blank(){return{date:today(),sym:"",side:"Long",shares:"",entry:"",stop:"",target:"",exit:"",planned:"Yes",notes:""}}
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:null};
+const money=n=>(n<0?"−$":"$")+Math.abs(n).toFixed(2);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function pnl(t){const e=num(t.entry),x=num(t.exit),q=num(t.shares);if(e==null||x==null||q==null)return null;return Math.round((t.side==="Short"?e-x:x-e)*q*100)/100}
+
+function render(){
+  $("empty").hidden=trades.length>0;
+  $("trades").innerHTML=trades.map((t,i)=>`
+  <div class="trade" data-i="${i}">
+    <div class="thd"><b>#${i+1}</b><span class="chip" data-o="pnl"></span><span class="chip" data-o="risk"></span>
+      <button class="rm" type="button" data-rm="${i}">Remove</button></div>
+    <div class="grid">
+      <label>Date<input type="date" data-f="date" value="${esc(t.date)}"></label>
+      <label>Symbol<input data-f="sym" value="${esc(t.sym)}" autocapitalize="characters" autocomplete="off"></label>
+      <label>Long / Short<select data-f="side">${["Long","Short"].map(o=>`<option${t.side===o?" selected":""}>${o}</option>`).join("")}</select></label>
+      <label>Shares<input type="number" inputmode="decimal" data-f="shares" value="${esc(t.shares)}"></label>
+      <label>Entry<input type="number" step="0.01" inputmode="decimal" data-f="entry" value="${esc(t.entry)}"></label>
+      <label>Stop loss<input type="number" step="0.01" inputmode="decimal" data-f="stop" value="${esc(t.stop)}"></label>
+      <label>Target<input type="number" step="0.01" inputmode="decimal" data-f="target" value="${esc(t.target)}"></label>
+      <label>Exit<input type="number" step="0.01" inputmode="decimal" data-f="exit" value="${esc(t.exit)}"></label>
+      <label>Planned?<select data-f="planned">${["Yes","No"].map(o=>`<option${t.planned===o?" selected":""}>${o}</option>`).join("")}</select></label>
+      <label class="wide">Notes: be honest, no bullshit<textarea data-f="notes" rows="3" placeholder="Why you took it, why you got out, and how you could've done it better">${esc(t.notes)}</textarea></label>
+    </div>
+  </div>`).join("");
+  update();
+}
+function update(){
+  let net=0,pl=0,un=0,w=0,c=0;
+  document.querySelectorAll(".trade").forEach(el=>{
+    const t=trades[+el.dataset.i],p=pnl(t),e=num(t.entry),s=num(t.stop),g=num(t.target),q=num(t.shares);
+    const pc=el.querySelector('[data-o=pnl]'),rc=el.querySelector('[data-o=risk]');
+    if(p==null){pc.textContent="P&L –";pc.className="chip"}else{pc.textContent=money(p);pc.className="chip "+(p>=0?"win":"loss");net+=p;t.planned==="Yes"?pl+=p:un+=p;c++;if(p>0)w++}
+    if(e!=null&&s==null){rc.textContent="NO STOP";rc.className="chip loss"}
+    else if(e!=null&&s!=null&&q!=null){const r=Math.abs(e-s);rc.textContent="Risk "+money(r*q)+(g!=null&&r>0?" · R:R 1:"+(Math.abs(g-e)/r).toFixed(1):"");rc.className="chip"}
+    else{rc.textContent="Risk –";rc.className="chip"}
+    el.querySelector('[data-f=stop]').classList.toggle("missing",e!=null&&s==null);
+  });
+  const set=(id,v)=>{$(id).textContent=money(v);$(id).className=v>0?"c-up":v<0?"c-dn":""};
+  set("tNet",net);set("tPlan",pl);set("tUn",un);
+  $("tWin").textContent=c?Math.round(w/c*100)+"%":"–";
+}
+
+$("trades").addEventListener("input",e=>{const f=e.target.dataset.f;if(!f)return;trades[+e.target.closest(".trade").dataset.i][f]=e.target.value;update();save()});
+$("trades").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;
+  if(b.dataset.armed){trades.splice(+b.dataset.rm,1);save();render()}else{b.dataset.armed="1";b.textContent="Tap again to remove";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Remove"}},3000)}});
+$("add").addEventListener("click",()=>{trades.push(blank());save();render();const ins=document.querySelectorAll(".trade:last-child input");ins[1]&&ins[1].focus()});
+$("print").addEventListener("click",()=>window.print());
+$("clear").addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.armed){trades=[];save();render();b.textContent="Clear";delete b.dataset.armed}else{b.dataset.armed="1";b.textContent="Tap again to clear all";setTimeout(()=>{delete b.dataset.armed;b.textContent="Clear"},3000)}});
+$("csv").addEventListener("click",()=>{
+  const head=["Date","Symbol","Long/Short","Shares","Entry","Stop loss","Target","Exit","P&L","Planned?","Notes"];
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const rows=trades.map(t=>{const p=pnl(t);return[t.date,t.sym,t.side,t.shares,t.entry,t.stop,t.target,t.exit,p==null?"":p.toFixed(2),t.planned,t.notes].map(q).join(",")});
+  const blob=new Blob([[head.join(","),...rows].join("\n")],{type:"text/csv"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="trades-"+today()+".csv";document.body.appendChild(a);a.click();a.remove();
+  $("msg").textContent="CSV downloaded.";
+});
+render();
+</script>
+</body>
+</html>
