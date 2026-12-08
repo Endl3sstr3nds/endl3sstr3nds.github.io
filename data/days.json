@@ -4,6 +4,10 @@
  "clock_due": "8:00 AM",
  "pending": [
   {
+   "date": "2026-12-08",
+   "note": "Posts itself at 8:12 PM ET"
+  },
+  {
    "date": "2026-12-07",
    "note": "Didn't post. Switched accounts that night"
   }
@@ -27,6 +31,9 @@
   },
   "2026-12-07": {
    "clock_in": "7:46 AM"
+  },
+  "2026-12-08": {
+   "clock_in": "7:47 AM"
   }
  },
  "days": [
