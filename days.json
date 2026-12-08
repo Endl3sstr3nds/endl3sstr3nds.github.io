@@ -1,0 +1,577 @@
+{
+ "_readme": "One record per trading day, oldest first. tools/build.py renders these into index.html. tools/post_day.py appends a day from the broker fills. inbox holds a clock-in time or journal entry given ahead of the nightly post, keyed by date.",
+ "limit_pct": 25,
+ "clock_due": "8:00 AM",
+ "pending": [
+  {
+   "date": "2026-12-07",
+   "note": "Didn't post. Switched accounts that night"
+  }
+ ],
+ "inbox": {
+  "2026-11-27": {
+   "off": true,
+   "journal": "Wasn't planning on trading today. Saw TSLA up 18%, or so I thought, and it reeled me in. It was 18 bucks, not 18 percent. Took a planned AMD trade with a written thesis and it didn't work out. Then threw 60 bucks at DCX as an honest fuck around trade. The setup was shit and I only did it for fun to see if it would pop on more volume. It didn't. Stop right below VWAP, stopped out for a 10 dollar loss. Two small trades, down about 26 bucks total."
+  },
+  "2026-11-30": {
+   "clock_in": "7:50 AM"
+  },
+  "2026-12-01": {
+   "clock_in": "7:46 AM"
+  },
+  "2026-12-02": {
+   "clock_in": "9:32 AM"
+  },
+  "2026-12-03": {
+   "clock_in": "7:35 AM"
+  },
+  "2026-12-07": {
+   "clock_in": "7:46 AM"
+  }
+ },
+ "days": [
+  {
+   "date": "2026-11-23",
+   "n": 1,
+   "net": -145.0349,
+   "round_trips": 81,
+   "wins": 24,
+   "fills": 229,
+   "commissions": 27.45,
+   "largest_pct": 177,
+   "clock_in": "&mdash;",
+   "finding": "Oversized scalps, no stops, revenge trades",
+   "home_note": "Oversized scalps on day one, no stops on the worst trades",
+   "tape": [
+    [
+     "ROUND TRIPS",
+     "81"
+    ],
+    [
+     "WIN RATE",
+     "30%"
+    ],
+    [
+     "LARGEST SIZE",
+     "177% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$27.45"
+    ],
+    [
+     "WORST HOURS",
+     "4&ndash;7 AM &minus;$123"
+    ],
+    [
+     "STOPS ON WORST TRADES",
+     "0"
+    ]
+   ],
+   "wo": {
+    "id": "WO-001",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>Oversized: one position hit 177% of the account</li><li>No stops on the worst trades</li><li>Revenge pattern: 8 trades within 30 minutes of the first loss at 4:16 AM</li><li>Wrong hours: 4&ndash;7 AM lost $123 on its own</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "Written setup card before every trade. 1% risk, 25% max position, plain stops, planning done after the close."
+     ],
+     [
+      "Verify by",
+      "10 trading days of journal entries showing planned trades only."
+     ]
+    ]
+   },
+   "auto": false
+  },
+  {
+   "date": "2026-11-24",
+   "n": 2,
+   "net": 21.2692,
+   "round_trips": 7,
+   "wins": 2,
+   "fills": 27,
+   "commissions": 0.22,
+   "largest_pct": 45,
+   "clock_in": "&mdash;",
+   "finding": "Swings paid $57, HPE scalps gave $36 back",
+   "home_note": "Swings paid, then seven HPE short scalps gave most of it back",
+   "tape": [
+    [
+     "SWINGS CLOSED",
+     "6, five green <span class=\"pos\">+$56.83</span>"
+    ],
+    [
+     "HPE SCALPS",
+     "7, five red <span class=\"neg\">&minus;$35.56</span>"
+    ],
+    [
+     "ROUND TRIPS",
+     "7"
+    ],
+    [
+     "WIN RATE",
+     "29%"
+    ],
+    [
+     "LARGEST SIZE",
+     "45% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$0.22"
+    ],
+    [
+     "WORST HOURS",
+     "10 AM&ndash;2 PM &minus;$36"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "0 of 7"
+    ]
+   ],
+   "wo": {
+    "id": "WO-002",
+    "status": "Open",
+    "fields": [
+     [
+      "What worked",
+      "Six swing positions closed, five of them green: +$56.83."
+     ],
+     [
+      "Root cause (def night shift)",
+      "<ul><li>Green day, same fault: seven HPE short scalps, five losers, &minus;$35.56. They gave back 63% of what the swings made</li><li>Oversized: the first HPE short was 45% of the account, and six of the seven were over the 25% limit</li><li>Re-entry: after the first loss at 10:55 AM, short again inside two minutes, twice in a row</li><li>No HPE trade was closed by a stop order</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "<span class=\"tag late\">N/A</span>"
+     ]
+    ]
+   },
+   "auto": false
+  },
+  {
+   "date": "2026-11-25",
+   "n": 3,
+   "net": -34.301,
+   "round_trips": 3,
+   "wins": 0,
+   "fills": 8,
+   "commissions": 5.14,
+   "largest_pct": 62,
+   "clock_in": "After 10 AM <span class=\"tag late\">Late</span>",
+   "finding": "10 PM AMD shorts, added to a loser, 0 for 3",
+   "home_note": "Three scalps, zero winners. Nearly all of it was two AMD shorts at 10 PM the night before",
+   "tape": [
+    [
+     "ROUND TRIPS",
+     "3"
+    ],
+    [
+     "WIN RATE",
+     "0%"
+    ],
+    [
+     "LARGEST SIZE",
+     "62% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$5.14"
+    ],
+    [
+     "WORST HOURS",
+     "10&ndash;11 PM overnight &minus;$34"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "0 of 3"
+    ]
+   ],
+   "wo": {
+    "id": "WO-003",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>Told ya it was night shift: two AMD shorts between 10:06 and 10:33 PM Tuesday lost $34.23</li><li>Added to a loser: short 5 shares at $400.69, added 2 more at $404.27 as it ran against me, covered all 7 for &minus;$18.34</li><li>Re-entry: short again 51 seconds after taking that loss, covered nine minutes later for another &minus;$15.89</li><li>Oversized: the AMD short hit 62% of the account, and all three trades were over the 25% limit</li><li>Commissions were $5.14, 15% of the day's loss. Overnight fills ran about a dollar an order</li><li>The only regular-hours trade was an order-entry mistake: a TSLA sell limit placed below the market where a sell stop was meant, so it filled on the spot. Closed 10 seconds later for &minus;$0.07. No trade was closed by a stop order</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "&ldquo;I was late today. Probably after 10 AM. Partied too much last night. Felt like ass so i called in.. Again. Tried for a TSLA short position from a reversal at yesterdays close but the setup sucked. Well, there was an accidental fill. I used a limit order instead of a stop order below the current price for a short position and it auto filled. I wasn't paying attention i guess. So i just closed the position. for a $0.07 loss.&rdquo;"
+     ]
+    ]
+   },
+   "auto": false
+  },
+  {
+   "date": "2026-11-27",
+   "n": 4,
+   "net": -26.1714,
+   "round_trips": 3,
+   "wins": 0,
+   "fills": 7,
+   "commissions": 0.07,
+   "largest_pct": 36,
+   "clock_in": "<span class=\"tag none\">Off</span>",
+   "finding": "Oversized at 36%, 0 for 3, re-entry after a loss",
+   "home_note": "3 round trips, 0 winners. Worst hour was 10&ndash;11 AM",
+   "tape": [
+    [
+     "ROUND TRIPS",
+     "3"
+    ],
+    [
+     "WIN RATE",
+     "0%"
+    ],
+    [
+     "LARGEST SIZE",
+     "36% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$0.07"
+    ],
+    [
+     "WORST HOURS",
+     "10&ndash;11 AM &minus;$26"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "1 of 3"
+    ]
+   ],
+   "wo": {
+    "id": "WO-004",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>0 of 3 round trips made money. Worst one: AMD, &minus;$12.72, 10:14 AM to 10:25 AM</li><li>Oversized: AMD hit 36% of the account, and 2 of 3 round trips went over the 25% limit</li><li>1 of 3 round trips closed by a stop order</li><li>Re-entry: back in the same symbol within two minutes of taking a loss, 1 time</li><li>Worst hour: 10&ndash;11 AM, &minus;$26.17</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "&ldquo;Wasn't planning on trading today. Saw TSLA up 18%, or so I thought, and it reeled me in. It was 18 bucks, not 18 percent. Took a planned AMD trade with a written thesis and it didn't work out. Then threw 60 bucks at DCX as an honest fuck around trade. The setup was shit and I only did it for fun to see if it would pop on more volume. It didn't. Stop right below VWAP, stopped out for a 10 dollar loss. Two small trades, down about 26 bucks total.&rdquo;"
+     ]
+    ]
+   },
+   "auto": true
+  },
+  {
+   "date": "2026-11-30",
+   "n": 5,
+   "net": -306.5231,
+   "round_trips": 65,
+   "wins": 15,
+   "fills": 181,
+   "commissions": 24.93,
+   "largest_pct": 122,
+   "clock_in": "7:50 AM <span class=\"tag ok\">On time</span>",
+   "finding": "Oversized at 122%, 15 for 65, re-entry after a loss, added to a loser",
+   "home_note": "65 round trips, 15 winners. Worst hour was 2&ndash;3 PM",
+   "tape": [
+    [
+     "ROUND TRIPS",
+     "65"
+    ],
+    [
+     "WIN RATE",
+     "23%"
+    ],
+    [
+     "LARGEST SIZE",
+     "122% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$24.93"
+    ],
+    [
+     "WORST HOURS",
+     "2&ndash;3 PM &minus;$100"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "3 of 65"
+    ]
+   ],
+   "wo": {
+    "id": "WO-005",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>15 of 65 round trips made money. Worst one: AEHL, &minus;$56.04, 10:10 AM to 10:21 AM</li><li>Oversized: GOOG hit 122% of the account, and 23 of 65 round trips went over the 25% limit</li><li>3 of 65 round trips closed by a stop order</li><li>Re-entry: back in the same symbol within two minutes of taking a loss, 20 times</li><li>Added to a losing position on 4 round trips</li><li>Worst hour: 2&ndash;3 PM, &minus;$100.06</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "<span class=\"tag late\">N/A</span>"
+     ]
+    ]
+   },
+   "auto": true
+  },
+  {
+   "date": "2026-12-01",
+   "n": 6,
+   "net": -330.4143,
+   "round_trips": 83,
+   "wins": 23,
+   "fills": 305,
+   "commissions": 234.52,
+   "largest_pct": 138,
+   "clock_in": "7:46 AM <span class=\"tag ok\">On time</span>",
+   "finding": "Oversized at 138%, 23 for 83, re-entry after a loss, added to a loser",
+   "home_note": "83 round trips, 23 winners. Worst hour was 4&ndash;5 PM",
+   "tape": [
+    [
+     "ROUND TRIPS",
+     "83"
+    ],
+    [
+     "WIN RATE",
+     "28%"
+    ],
+    [
+     "LARGEST SIZE",
+     "138% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$234.52"
+    ],
+    [
+     "WORST HOURS",
+     "4&ndash;5 PM &minus;$165"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "2 of 83"
+    ]
+   ],
+   "wo": {
+    "id": "WO-006",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>23 of 83 round trips made money. Worst one: MRVL, &minus;$82.33, 4:05 PM to 4:09 PM</li><li>Oversized: MRVL hit 138% of the account, and 23 of 83 round trips went over the 25% limit</li><li>2 of 83 round trips closed by a stop order</li><li>Re-entry: back in the same symbol within two minutes of taking a loss, 63 times</li><li>Added to a losing position on 14 round trips</li><li>Worst hour: 4&ndash;5 PM, &minus;$164.59</li><li>Commissions were $234.52, 71% of the day's loss</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "<span class=\"tag late\">N/A</span>"
+     ]
+    ]
+   },
+   "auto": true
+  },
+  {
+   "date": "2026-12-02",
+   "n": 7,
+   "net": -49.0975,
+   "round_trips": 5,
+   "wins": 1,
+   "fills": 25,
+   "commissions": 0.38,
+   "largest_pct": 210,
+   "clock_in": "9:32 AM <span class=\"tag late\">Late</span>",
+   "finding": "Oversized at 210%, 1 for 5, no stop exits, added to a loser",
+   "home_note": "5 round trips, 1 winner. Worst hour was 9&ndash;10 AM",
+   "tape": [
+    [
+     "CARRIED POSITIONS",
+     "1 closed or trimmed, 1 green <span class=\"pos\">+$6.32</span>"
+    ],
+    [
+     "ROUND TRIPS",
+     "5"
+    ],
+    [
+     "WIN RATE",
+     "20%"
+    ],
+    [
+     "LARGEST SIZE",
+     "210% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$0.38"
+    ],
+    [
+     "WORST HOURS",
+     "9&ndash;10 AM &minus;$29"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "0 of 5"
+    ]
+   ],
+   "wo": {
+    "id": "WO-007",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>1 of 5 round trips made money. Worst one: MRVL, &minus;$29.39, 9:56 AM to 9:58 AM</li><li>Oversized: WMT hit 210% of the account, and 5 of 5 round trips went over the 25% limit</li><li>No round trip was closed by a stop order</li><li>Added to a losing position on 1 round trip</li><li>Worst hour: 9&ndash;10 AM, &minus;$29.39</li><li>1 carried position closed or trimmed: +$6.32</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "<span class=\"tag late\">N/A</span>"
+     ]
+    ]
+   },
+   "auto": true
+  },
+  {
+   "date": "2026-12-03",
+   "n": 8,
+   "net": -55.6318,
+   "round_trips": 12,
+   "wins": 2,
+   "fills": 29,
+   "commissions": 0.31,
+   "largest_pct": 69,
+   "clock_in": "7:35 AM <span class=\"tag ok\">On time</span>",
+   "finding": "Oversized at 69%, 2 for 12, re-entry after a loss",
+   "home_note": "12 round trips, 2 winners. Worst hour was 4&ndash;5 PM",
+   "tape": [
+    [
+     "CARRIED POSITIONS",
+     "1 closed or trimmed, 1 green <span class=\"pos\">+$1.17</span>"
+    ],
+    [
+     "ROUND TRIPS",
+     "12"
+    ],
+    [
+     "WIN RATE",
+     "17%"
+    ],
+    [
+     "LARGEST SIZE",
+     "69% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$0.31"
+    ],
+    [
+     "WORST HOURS",
+     "4&ndash;5 PM &minus;$36"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "1 of 12"
+    ]
+   ],
+   "wo": {
+    "id": "WO-008",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>2 of 12 round trips made money. Worst one: MRNA, &minus;$24.37, 9:50 AM to 10:11 AM</li><li>Oversized: ULTA hit 69% of the account, and 7 of 12 round trips went over the 25% limit</li><li>1 of 12 round trips closed by a stop order</li><li>Re-entry: back in the same symbol within two minutes of taking a loss, 1 time</li><li>Worst hour: 4&ndash;5 PM, &minus;$36.07</li><li>1 carried position closed or trimmed: +$1.17</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "<span class=\"tag late\">N/A</span>"
+     ]
+    ]
+   },
+   "auto": true
+  },
+  {
+   "date": "2026-12-04",
+   "n": 9,
+   "net": 12.0177,
+   "round_trips": 141,
+   "wins": 49,
+   "fills": 403,
+   "commissions": 31.14,
+   "largest_pct": 270,
+   "clock_in": "<span class=\"tag late\">N/A</span>",
+   "finding": "Oversized at 270%, 49 for 141, no stop exits, re-entry after a loss, added to a loser",
+   "home_note": "141 round trips, 49 winners. Worst hour was 4&ndash;5 PM",
+   "tape": [
+    [
+     "ROUND TRIPS",
+     "141"
+    ],
+    [
+     "WIN RATE",
+     "35%"
+    ],
+    [
+     "LARGEST SIZE",
+     "270% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$31.14"
+    ],
+    [
+     "WORST HOURS",
+     "4&ndash;5 PM &minus;$43"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "0 of 141"
+    ]
+   ],
+   "wo": {
+    "id": "WO-009",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>49 of 141 round trips made money. Worst one: MU, &minus;$54.40, 3:05 PM to 3:13 PM</li><li>Oversized: MU hit 270% of the account, and 98 of 141 round trips went over the 25% limit</li><li>No round trip was closed by a stop order</li><li>Re-entry: back in the same symbol within two minutes of taking a loss, 66 times</li><li>Added to a losing position on 9 round trips</li><li>Worst hour: 4&ndash;5 PM, &minus;$42.55</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "<span class=\"tag late\">N/A</span>"
+     ]
+    ]
+   },
+   "auto": true
+  }
+ ],
+ "paper_from": "2026-12-08"
+}
