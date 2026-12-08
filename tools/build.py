@@ -29,6 +29,11 @@ def cls(v): return 'neg' if round(v, 2) < 0 else ('pos' if round(v, 2) > 0 else 
 def winrate(d): return f"{round(100 * d['wins'] / d['round_trips'])}%" if d['round_trips'] else '&mdash;'
 
 
+PAPER_FROM = None   # first date traded on the temporary paper account (data/days.json 'paper_from')
+PAPER_TAG = '<span class="tag paper">ppr acct</span>'
+def is_paper(s): return bool(PAPER_FROM) and s >= PAPER_FROM
+
+
 OFF = '<span class="tag none">Off</span>'   # a day off that was called in before the shift
 
 
@@ -47,7 +52,7 @@ def tape(traded):
     show = traded[-5:][::-1]
     items = []
     for d in show:
-        items.append(('day', f"<b>DAY {d['n']}</b>{label(d['date'])}"))
+        items.append(('day', f"<b>DAY {d['n']}</b>{label(d['date'])}" + (' &middot; PPR ACCT' if is_paper(d['date']) else '')))
         items.append(('', f"<b>NET</b><span class=\"{cls(d['net'])}\">{money(d['net'])}</span>"))
         for k, v in d['tape']: items.append(('', f'<b>{k}</b>{v}'))
     out = []
@@ -102,11 +107,11 @@ def rows(data):
         out.append(f'<tr class="pending"><td>{label(p["date"])}</td><td>{ck}</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>{p["note"]}</td><td>&mdash;</td></tr>')
     for d in data['days'][::-1]:
         if d.get('flat'):
-            out.append(f'<tr><td>{label(d["date"])}</td><td>{d["clock_in"]}</td><td class="num">$0.00</td><td class="num">0</td><td class="num">&mdash;</td><td>{d["finding"]}</td><td>&mdash;</td></tr>')
+            out.append(f'<tr><td>{label(d["date"])}{PAPER_TAG if is_paper(d["date"]) else ""}</td><td>{d["clock_in"]}</td><td class="num">$0.00</td><td class="num">0</td><td class="num">&mdash;</td><td>{d["finding"]}</td><td>&mdash;</td></tr>')
             continue
         nc = f' {cls(d["net"])}' if cls(d['net']) else ''
         wo = d['wo']['id']
-        out.append(f'<tr><td>{label(d["date"])}</td><td>{d["clock_in"]}</td><td class="num{nc}">{money(d["net"])}</td><td class="num">{d["round_trips"]}</td><td class="num">{winrate(d)}</td><td>{d["finding"]}</td><td><a href="#{wo.lower()}">{wo} &rarr;</a></td></tr>')
+        out.append(f'<tr><td>{label(d["date"])}{PAPER_TAG if is_paper(d["date"]) else ""}</td><td>{d["clock_in"]}</td><td class="num{nc}">{money(d["net"])}</td><td class="num">{d["round_trips"]}</td><td class="num">{winrate(d)}</td><td>{d["finding"]}</td><td><a href="#{wo.lower()}">{wo} &rarr;</a></td></tr>')
     return '\n            '.join(out)
 
 
@@ -114,7 +119,7 @@ def wos(traded):
     out = []
     for d in traded[::-1]:
         w = d['wo']; dd = d_(d['date'])
-        rep = f'Reported {label(d["date"])} {dd.year}' + (' &middot; auto-posted' if d.get('auto') else '')
+        rep = f'Reported {label(d["date"])} {dd.year}' + (' &middot; auto-posted' if d.get('auto') else '') + (' &middot; ppr acct' if is_paper(d['date']) else '')
         sub = f'{d["round_trips"]} round trip{"s" if d["round_trips"] != 1 else ""} &middot; {d["fills"]} fills &middot; {winrate(d).replace("&mdash;", "no")} win rate &middot; ${d["commissions"]:,.2f} commissions'
         f = [f'            <div class="k">Symptom</div>',
              f'            <div class="v"><div class="big {cls(d["net"]) or "pos"}">{money(d["net"])}</div><span class="sub">{sub}</span></div>']
@@ -128,6 +133,8 @@ def wos(traded):
 
 
 def render(data):
+    global PAPER_FROM
+    PAPER_FROM = data.get('paper_from')
     traded = [d for d in data['days'] if not d.get('flat')]
     return {'tape': tape(traded), 'home': home(traded), 'totals': totals(traded), 'rows': rows(data), 'wos': wos(traded)}
 
