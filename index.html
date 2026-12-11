@@ -182,7 +182,13 @@ a.acard .row span:last-child { color: var(--fg); }
 .op-photos .op-tall img { position: absolute; inset: 0; }
 .op-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .op-photos figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 9px; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg); background: linear-gradient(transparent, rgba(5, 5, 5, 0.88)); }
-.op-head h2 em { font-style: normal; color: var(--accent); }
+.op-head h2 em { font-style: normal; color: var(--accent); }.offclock { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 28px; align-items: center; }
+.offclock h3 { margin: 8px 0 10px; font-size: 26px; }
+.offclock h3 em { font-style: normal; color: var(--accent); }
+.offclock p { color: var(--fg-2); margin: 0; }
+.ot-frame { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--card); }
+.ot-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 700px) { .offclock { grid-template-columns: 1fr; gap: 16px; } }
 .operator .copy { display: grid; gap: 16px; color: var(--fg-2); max-width: 60ch; }
 .operator .copy strong { color: var(--fg); font-weight: 600; }
 .plate { margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; overflow: hidden; font-family: var(--mono); font-size: 14px; }
@@ -489,6 +495,14 @@ footer .wrap { padding-block: 30px; display: flex; flex-wrap: wrap; gap: 14px; j
         <div><dt>Trading since</dt><dd>2018</dd></div>
         <div><dt>Condition</dt><dd>Runs rough. Under repair.</dd></div>
       </dl>
+            <div class="offclock">
+        <div>
+          <span class="kicker">Off the clock</span>
+          <h3>It's not all <em>red days.</em></h3>
+          <p>Outtakes from the desk. Diamond hands, dawg.</p>
+        </div>
+        <div class="ot-frame"><iframe src="https://www.youtube-nocookie.com/embed/drHnb69t5vw" title="Diamond hands, dawg: outtakes from the desk" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      </div>
     </div>
   </section>
 
