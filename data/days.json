@@ -4,10 +4,6 @@
  "clock_due": "8:00 AM",
  "pending": [
   {
-   "date": "2026-12-11",
-   "note": "Posts itself at 8:12 PM ET"
-  },
-  {
    "date": "2026-12-07",
    "note": "Didn't post. Switched accounts that night"
   }
@@ -645,6 +641,68 @@
      [
       "Root cause (def night shift)",
       "<ul><li>1 of 28 round trips made money. Worst one: ICCM, &minus;$62.29, 9:26 AM to 9:36 AM</li><li>Oversized: IBM hit 156% of the account, and 18 of 28 round trips went over the 25% limit</li><li>1 of 28 round trips closed by a stop order</li><li>Re-entry: back in the same symbol within two minutes of taking a loss, 17 times</li><li>Added to a losing position on 4 round trips</li><li>1 round trip opened overnight, between 8 PM and 4 AM: &minus;$18.47</li><li>Worst hour: 9&ndash;10 AM, &minus;$100.60</li><li>Commissions were $35.70, 19% of the day's loss</li><li>2 carried positions closed or trimmed: +$19.50</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "<span class=\"tag late\">N/A</span>"
+     ]
+    ]
+   },
+   "auto": true
+  },
+  {
+   "date": "2026-12-11",
+   "n": 11,
+   "net": -167.5812,
+   "round_trips": 15,
+   "wins": 5,
+   "fills": 58,
+   "commissions": 20.04,
+   "largest_pct": 101,
+   "clock_in": "7:52 AM <span class=\"tag ok\">On time</span>",
+   "finding": "Oversized at 101%, 5 for 15, added to a loser",
+   "home_note": "15 round trips, 5 winners. Worst hour was 9&ndash;10 AM",
+   "tape": [
+    [
+     "CARRIED POSITIONS",
+     "2 closed or trimmed, 0 green <span class=\"neg\">&minus;$187.69</span>"
+    ],
+    [
+     "ROUND TRIPS",
+     "15"
+    ],
+    [
+     "WIN RATE",
+     "33%"
+    ],
+    [
+     "LARGEST SIZE",
+     "101% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$20.04"
+    ],
+    [
+     "WORST HOURS",
+     "9&ndash;10 AM &minus;$164"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "1 of 15"
+    ]
+   ],
+   "wo": {
+    "id": "WO-011",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>5 of 15 round trips made money. Worst one: IBM, &minus;$17.99, 10:12 AM to 10:54 AM</li><li>Oversized: IBM hit 101% of the account, and 12 of 15 round trips went over the 25% limit</li><li>1 of 15 round trips closed by a stop order</li><li>Added to a losing position on 3 round trips</li><li>Worst hour: 9&ndash;10 AM, &minus;$164.08</li><li>Commissions were $20.04, 12% of the day's loss</li><li>2 carried positions closed or trimmed: &minus;$187.69</li></ul>"
      ],
      [
       "Corrective action",
