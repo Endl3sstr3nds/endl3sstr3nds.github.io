@@ -81,6 +81,56 @@ p { margin: 0; }
 .hero .wrap { position: relative; z-index: 1; padding-block: 96px 104px; min-height: min(40vw, 760px); display: flex; flex-direction: column; justify-content: center; }
 .hero h1 { font-size: clamp(76px, 15vw, 184px); margin-top: 18px; }
 .hero h1 em { font-style: normal; color: var(--accent); }
+/* headline glitch: "failure." takes a short TV-signal hit every few seconds (the script at the end of the page picks which one) */
+.hero h1 em { position: relative; display: inline-block; }
+.hero h1 em .fx-b { display: inline-block; }
+.hero h1 em::before, .hero h1 em::after { content: attr(data-text); content: attr(data-text) / ""; position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; white-space: nowrap; }
+/* 1. colour split */
+.hero h1 em.fx-rgb .fx-b { animation: fxShake 1.3s steps(1, end) both; }
+.hero h1 em.fx-rgb::before { color: #19e3ff; text-shadow: none; mix-blend-mode: screen; animation: fxRgbL 1.3s steps(1, end) both; }
+.hero h1 em.fx-rgb::after { color: #ff2b5e; text-shadow: none; mix-blend-mode: screen; animation: fxRgbR 1.3s steps(1, end) both; }
+@keyframes fxShake { 0% { transform: none; } 9% { transform: translate(-0.012em, 0.006em); } 18% { transform: translate(0.02em, -0.006em) skewX(-5deg); } 27% { transform: none; } 41% { transform: translate(0.012em, 0); } 50% { transform: translate(-0.024em, 0.006em) skewX(4deg); } 59% { transform: none; } 73% { transform: translate(0.008em, -0.006em); } 82% { transform: translate(-0.012em, 0) skewX(-2deg); } 91%, 100% { transform: none; } }
+@keyframes fxRgbL { 0% { opacity: .75; transform: translate(-0.012em, 0); } 14% { opacity: .75; transform: translate(-0.03em, 0.006em); } 28% { opacity: .5; transform: translate(-0.008em, 0); } 42% { opacity: .8; transform: translate(-0.042em, 0); } 56% { opacity: .75; transform: translate(-0.016em, 0.006em); } 70% { opacity: .8; transform: translate(-0.026em, -0.006em); } 84% { opacity: .45; transform: translate(-0.006em, 0); } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes fxRgbR { 0% { opacity: .75; transform: translate(0.012em, 0); } 14% { opacity: .75; transform: translate(0.03em, -0.006em); } 28% { opacity: .5; transform: translate(0.008em, 0); } 42% { opacity: .8; transform: translate(0.042em, 0); } 56% { opacity: .75; transform: translate(0.016em, -0.006em); } 70% { opacity: .8; transform: translate(0.026em, 0.006em); } 84% { opacity: .45; transform: translate(0.006em, 0); } 94%, 100% { opacity: 0; transform: none; } }
+/* 2. horizontal tear: two bands of the word slide sideways */
+.hero h1 em.fx-tear .fx-b { animation: fxTearB 1.5s steps(1, end) both; }
+.hero h1 em.fx-tear::before { animation: fxTear1 1.5s steps(1, end) both; }
+.hero h1 em.fx-tear::after { animation: fxTear2 1.5s steps(1, end) both; }
+@keyframes fxTearB {
+  0%, 22%, 58%, 90%, 100% { clip-path: none; }
+  8%, 82% { clip-path: polygon(-5% -10%, 105% -10%, 105% 12%, -5% 12%, -5% 34%, 105% 34%, 105% 60%, -5% 60%, -5% 78%, 105% 78%, 105% 110%, -5% 110%); }
+  30% { clip-path: polygon(-5% -10%, 105% -10%, 105% 30%, -5% 30%, -5% 52%, 105% 52%, 105% 70%, -5% 70%, -5% 92%, 105% 92%, 105% 110%, -5% 110%); }
+  46% { clip-path: polygon(-5% -10%, 105% -10%, 105% 5%, -5% 5%, -5% 22%, 105% 22%, 105% 44%, -5% 44%, -5% 66%, 105% 66%, 105% 110%, -5% 110%); }
+  68% { clip-path: polygon(-5% -10%, 105% -10%, 105% 18%, -5% 18%, -5% 30%, 105% 30%, 105% 52%, -5% 52%, -5% 80%, 105% 80%, 105% 110%, -5% 110%); }
+}
+@keyframes fxTear1 {
+  0%, 22%, 58%, 90%, 100% { opacity: 0; transform: none; clip-path: none; }
+  8% { opacity: 1; clip-path: inset(12% -8% 66% -8%); transform: translateX(0.09em); }
+  30% { opacity: 1; clip-path: inset(30% -8% 48% -8%); transform: translateX(-0.12em); }
+  46% { opacity: 1; clip-path: inset(5% -8% 78% -8%); transform: translateX(0.05em); }
+  68% { opacity: 1; clip-path: inset(18% -8% 70% -8%); transform: translateX(0.04em); }
+  82% { opacity: 1; clip-path: inset(12% -8% 66% -8%); transform: translateX(-0.07em); }
+}
+@keyframes fxTear2 {
+  0%, 22%, 58%, 90%, 100% { opacity: 0; transform: none; clip-path: none; }
+  8% { opacity: 1; clip-path: inset(60% -8% 22% -8%); transform: translateX(-0.06em); }
+  30% { opacity: 1; clip-path: inset(70% -8% 8% -8%); transform: translateX(0.05em); }
+  46% { opacity: 1; clip-path: inset(44% -8% 34% -8%); transform: translateX(0.14em); }
+  68% { opacity: 1; clip-path: inset(52% -8% 20% -8%); transform: translateX(-0.08em); }
+  82% { opacity: 1; clip-path: inset(60% -8% 22% -8%); transform: translateX(0.1em); }
+}
+/* 3. line burst: the word tears into scan lines over a grey block, blows out to white, then snaps back (slices are added by the script) */
+.hero h1 em .fx-sl { position: absolute; top: 0; bottom: 0; left: -0.07em; right: -0.07em; padding: 0 0.07em; white-space: nowrap; pointer-events: none; background: rgba(150, 150, 150, 0.5); text-shadow: 0.022em 0 rgba(25, 227, 255, 0.55), -0.022em 0 rgba(255, 43, 94, 0.55); }
+.hero h1 em.fx-lines .fx-b { opacity: 0; }
+.hero h1 em.fx-lines.fx-white .fx-sl { background: #fafafa; color: transparent; text-shadow: none; }
+/* 4. signal loss: flicker, blur and scan lines */
+.hero h1 em.fx-static .fx-b { animation: fxStatic 1.2s steps(1, end) both; }
+.hero h1 em.fx-static::before { color: var(--fg); text-shadow: none; mix-blend-mode: screen; animation: fxGhost 1.2s steps(1, end) both; }
+.hero h1 em.fx-static::after { color: transparent; text-shadow: none; background: repeating-linear-gradient(0deg, rgba(5,5,5,.72) 0 0.022em, transparent 0.022em 0.06em); -webkit-background-clip: text; background-clip: text; animation: fxScan 1.2s linear both; }
+@keyframes fxStatic { 0% { opacity: 1; filter: none; transform: none; } 8% { opacity: .35; filter: blur(.03em) brightness(1.6); transform: skewX(-8deg); } 16% { opacity: 1; filter: none; transform: none; } 26% { opacity: .15; filter: blur(.02em); transform: scaleY(.96); } 34% { opacity: .9; filter: brightness(1.8) saturate(.2); transform: none; } 46% { opacity: .5; filter: blur(.04em); transform: translateX(.03em); } 58% { opacity: 1; filter: none; transform: none; } 68% { opacity: .2; filter: brightness(2) saturate(0); transform: skewX(6deg); } 78% { opacity: .85; filter: none; transform: none; } 88% { opacity: .6; filter: none; transform: none; } 94%, 100% { opacity: 1; filter: none; transform: none; } }
+@keyframes fxGhost { 0%, 16%, 46%, 78%, 100% { opacity: 0; transform: none; } 8% { opacity: .5; transform: translate(.05em, 0); } 34% { opacity: .4; transform: translate(-.04em, .01em); } 68% { opacity: .6; transform: translate(.07em, 0); } }
+@keyframes fxScan { 0% { opacity: 1; background-position: 0 0; } 88% { opacity: 1; } 100% { opacity: 0; background-position: 0 0.6em; } }
+@media (prefers-reduced-motion: reduce) { .hero h1 em, .hero h1 em .fx-b, .hero h1 em::before, .hero h1 em::after { animation: none !important; } .hero h1 em .fx-sl { display: none !important; } }
 .hero .lede { margin-top: 22px; font-size: 19px; color: var(--fg-2); max-width: 40ch; }
 .hero .lede strong { color: var(--fg); font-weight: 600; }
 .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
@@ -826,6 +876,47 @@ footer .wrap { padding-block: 30px; display: flex; flex-wrap: wrap; gap: 14px; j
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { [].forEach.call(document.querySelectorAll('video[autoplay]'), function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }); }
   [].forEach.call(document.querySelectorAll('a.mail'), function (a) { var m = a.getAttribute('data-u') + '@' + a.getAttribute('data-d'); a.href = 'mailto:' + m; a.textContent = m; });
   route(!!location.hash); window.addEventListener('hashchange', function () { route(true); });
+})();
+</script>
+<script>
+/* headline glitch: every 7 seconds or so, "failure." gets one of four TV-signal effects, never the same one twice in a row */
+(function () {
+  var el = document.querySelector('.hero h1 em');
+  if (!el || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var text = el.textContent, base = document.createElement('span');
+  base.className = 'fx-b'; base.textContent = text;
+  el.textContent = ''; el.appendChild(base); el.setAttribute('data-text', text);
+  function rnd() { return Math.random() + Math.random() + Math.random() - 1.5; }
+  /* line burst: thin copies of the word, each clipped to one band and shoved sideways */
+  function lines(ms) {
+    var sl = [], y = 0, t0 = Date.now(), h, s, c;
+    while (y < 100) {
+      h = Math.min(3 + Math.random() * 7, 100 - y); s = document.createElement('span');
+      s.className = 'fx-sl'; s.setAttribute('aria-hidden', 'true'); s.textContent = text;
+      c = 'inset(' + y.toFixed(1) + '% -3em ' + (100 - y - h).toFixed(1) + '% -3em)';
+      s.style.webkitClipPath = c; s.style.clipPath = c; el.appendChild(s); sl.push(s); y += h;
+    }
+    function tick() {
+      var p = (Date.now() - t0) / ms, white = p > 0.3 && p < 0.52, amp = white ? 0.13 : 0.028;
+      el.classList.toggle('fx-white', white);
+      sl.forEach(function (s) { s.style.transform = 'translateX(' + (rnd() * amp * (Math.random() < 0.15 ? 5 : 1)).toFixed(3) + 'em)'; });
+    }
+    tick(); var iv = setInterval(tick, 65);
+    return function () { clearInterval(iv); el.classList.remove('fx-white'); sl.forEach(function (s) { el.removeChild(s); }); };
+  }
+  var fx = [['fx-rgb', 1300], ['fx-tear', 1500], ['fx-lines', 1400, lines], ['fx-static', 1200]], last = -1, busy = false;
+  function play(i, then) {
+    if (busy) return; busy = true;
+    var stop = fx[i][2] ? fx[i][2](fx[i][1]) : null;
+    el.classList.add(fx[i][0]);
+    setTimeout(function () { el.classList.remove(fx[i][0]); if (stop) stop(); busy = false; if (then) then(); }, fx[i][1]);
+  }
+  function run() {
+    if (document.hidden || busy) { setTimeout(run, 1000); return; }
+    var i; do { i = Math.floor(Math.random() * fx.length); } while (i === last);
+    last = i; play(i, function () { setTimeout(run, 6500 + Math.random() * 1500); });
+  }
+  setTimeout(run, 3500);
 })();
 </script>
 </body>
