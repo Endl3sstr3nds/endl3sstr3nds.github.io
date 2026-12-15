@@ -4,10 +4,6 @@
  "clock_due": "8:00 AM",
  "pending": [
   {
-   "date": "2026-12-14",
-   "note": "Posts itself at 8:12 PM ET"
-  },
-  {
    "date": "2026-12-07",
    "note": "Didn't post. Switched accounts that night"
   }
@@ -710,6 +706,64 @@
      [
       "Root cause (def night shift)",
       "<ul><li>5 of 15 round trips made money. Worst one: IBM, &minus;$17.99, 10:12 AM to 10:54 AM</li><li>Oversized: IBM hit 101% of the account, and 12 of 15 round trips went over the 25% limit</li><li>1 of 15 round trips closed by a stop order</li><li>Added to a losing position on 3 round trips</li><li>Worst hour: 9&ndash;10 AM, &minus;$164.08</li><li>Commissions were $20.04, 12% of the day's loss</li><li>2 carried positions closed or trimmed: &minus;$187.69</li></ul>"
+     ],
+     [
+      "Corrective action",
+      "WO-001 stays open. Same fix: written setup card first, 1% risk, 25% max position."
+     ],
+     [
+      "Journal",
+      "<span class=\"tag late\">N/A</span>"
+     ]
+    ]
+   },
+   "auto": true
+  },
+  {
+   "date": "2026-12-14",
+   "n": 12,
+   "net": -347.2967,
+   "round_trips": 24,
+   "wins": 9,
+   "fills": 115,
+   "commissions": 55.94,
+   "largest_pct": 3028,
+   "clock_in": "7:47 AM <span class=\"tag ok\">On time</span>",
+   "finding": "Oversized at 3028%, 9 for 24, re-entry after a loss, added to a loser",
+   "home_note": "24 round trips, 9 winners. Worst hour was 2&ndash;3 PM",
+   "tape": [
+    [
+     "ROUND TRIPS",
+     "24"
+    ],
+    [
+     "WIN RATE",
+     "38%"
+    ],
+    [
+     "LARGEST SIZE",
+     "3028% of acct"
+    ],
+    [
+     "COMMISSIONS",
+     "$55.94"
+    ],
+    [
+     "WORST HOURS",
+     "2&ndash;3 PM &minus;$161"
+    ],
+    [
+     "EXITS BY STOP ORDER",
+     "2 of 24"
+    ]
+   ],
+   "wo": {
+    "id": "WO-012",
+    "status": "Open",
+    "fields": [
+     [
+      "Root cause (def night shift)",
+      "<ul><li>9 of 24 round trips made money. Worst one: GNLN, &minus;$108.48, 9:40 AM to 10:15 AM</li><li>Oversized: AAPL hit 3028% of the account, and 24 of 24 round trips went over the 25% limit</li><li>2 of 24 round trips closed by a stop order</li><li>Re-entry: back in the same symbol within two minutes of taking a loss, 4 times</li><li>Added to a losing position on 6 round trips</li><li>1 round trip opened overnight, between 8 PM and 4 AM: &minus;$8.13</li><li>Worst hour: 2&ndash;3 PM, &minus;$160.61</li><li>Commissions were $55.94, 16% of the day's loss</li></ul>"
      ],
      [
       "Corrective action",
